@@ -1,3 +1,47 @@
+# feeds
+
+## luci-app-mihomo
+
+* https://github.com/MinimaxFlora/luci-app-mihomo/tree/master
+* https://github.com/mel3c/OpenWrt-nikki.git
+
+### 本地编译 mihomo 组件
+```
+echo "src-git mihomo https://gh-proxy.org/https://github.com/MinimaxFlora/luci-app-mihomo.git;master" >> feeds.conf.default
+./scripts/feeds update mihomo
+./scripts/feeds install -a -p mihomo
+
+// 设置 .config 配置
+CONFIG_PACKAGE_luci-app-mihomo=m
+CONFIG_PACKAGE_luci-i18n-mihomo-zh-cn=m
+CONFIG_PACKAGE_mihomo=m
+
+make defconfig
+
+make -j$(nproc) tools/install
+make -j$(nproc) toolchain/install
+make -j$(nproc) target/linux/compile
+
+make -j$(nproc) package/mihomo/compile V=s
+make -j$(nproc) package/luci-app-mihomo/compile V=s
+```
+
+```
+// 如果重复编译
+make package/mihomo/clean
+make -j$(nproc) package/mihomo/compile V=s
+
+make package/luci-app-mihomo/clean
+make -j$(nproc) package/luci-app-mihomo/compile V=s
+```
+
+### 手动安装
+```
+apk update
+apk add --allow-untrusted ./*.apk
+```
+
+
 ### openwrt-packages
 
 > https://github.com/kenzok8/openwrt-packages
